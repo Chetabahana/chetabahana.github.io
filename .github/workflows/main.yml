@@ -174,7 +174,6 @@ jobs:
         run: |
           DIR="$(dirname "$(dirname "$GITHUB_WORKSPACE")")"
           bash "$DIR/_actions/eq19/eq19/v2/.github/entrypoint/gcp.sh"
-        if: ${{ !(inputs.RUN_MODE == 'MEC30' && inputs.BYPASS_LEXERING == 'true') }}
 
     outputs:
       # ♻️ Simulate Gell-Mann Matrices
