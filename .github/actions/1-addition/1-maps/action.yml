@@ -8,22 +8,18 @@ branding:
   color: 'red'
 
 inputs:
-  hub_username:
-    description: Username for Docker Hub
-    default: ${{ github.actor }}
-    required: true
-  hub_password:
-    description: Docker Hub authentication token
-    required: true
+  action_path:
+    description: The action path
+    required: false
+  image_name:
+    description: Name for the container
+    required: false
   hub_token:
     description: Docker Hub authentication token
     required: true
-  image_name:
-    description: "Name for the container to be created. Example: nginx"
-    required: false
-  action_path:
-    description: 'The action path'
-    required: false
+  hub_password:
+    description: Docker Hub authentication password
+    required: true
 
 outputs:
   artifact:
@@ -91,7 +87,7 @@ runs:
       uses: docker/login-action@v4
       if:  ${{ env.REMOVE_RUNNER == 'true' }}
       with:
-        username: ${{ inputs.hub_username }}
+        username: ${{ github.actor }}
         password: ${{ inputs.hub_token }}
 
     - name: 🚀 Initiate Lexer
@@ -121,7 +117,7 @@ runs:
       shell: bash
       env:
         IMAGE_NAME: "${{ inputs.image_name }}"
-        HUB_USERNAME: "${{ inputs.hub_username }}"
+        HUB_USERNAME: "${{ github.actor }}"
         HUB_PASSWORD: "${{ inputs.hub_password }}"
         MAX_DELETIONS: 15
       run: |
