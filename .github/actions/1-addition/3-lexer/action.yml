@@ -144,7 +144,7 @@ runs:
           TARGET_REPOSITORY=${{ env.TARGET_REPOSITORY }}
 
     - name: 💎 Delete Docker Images
-      if: ${{ github.job == 'lexering' }}
+      if: runner.os == 'Redis'
       id: variables
       shell: bash
       run: |        
